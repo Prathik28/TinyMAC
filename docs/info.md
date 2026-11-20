@@ -55,7 +55,7 @@ With DBG_EN (ui[4]) high, uio[7:0] drive a debug byte selected by DBG_SEL (ui[6:
 
 ## Verification
 
-- 17 cocotb tests (SPI framing, registers, directed and 1000 random matrix multiplications against NumPy, accumulate, overflow, debug bus, BIST including fault injection, heartbeat). Gate-level simulation of the hardened netlist runs in CI.
+- 19 cocotb tests (SPI framing, registers, directed and 1000 random matrix multiplications against NumPy, accumulate, overflow, debug bus, BIST including fault injection, heartbeat). Gate-level simulation of the hardened netlist runs in CI.
 - Line 98.3 %, branch 100 %, expression 99.3 %, toggle 97.7 % code coverage (the remainder is unused pins and unreachable bits; see `test/README.md`).
 - SymbiYosys proofs (`formal/`): FSM and counter bounds, A/B/CTRL protection while busy, BUSY and DONE never both high, MISO changes only after a synchronised SCK fall, debug outputs only drive when enabled. Bounded (30 cycles) and unbounded (PDR) proofs run in CI.
 

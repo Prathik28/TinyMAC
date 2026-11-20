@@ -6,33 +6,26 @@ A small matrix-multiply accelerator for Tiny Tapeout (GF180MCU, 2x2 tiles, 20 MH
 
 - [Read the documentation for project](docs/info.md): how it works, register map, how to test, bring-up checklist
 - `src/`: Verilog (SPI slave, register file, compute core, PEs, BIST, top level)
-- `test/`: cocotb testbench and NumPy model (`make`), coverage script (`./coverage.sh`)
+- `test/`: cocotb testbench (19 tests) and NumPy model (`make`), coverage script (`./coverage.sh`)
 - `formal/`: SymbiYosys proofs (`sby -f tinymac.sby`)
 
-## What is Tiny Tapeout? 
+## Status
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+Design complete and verified: RTL simulation, gate-level simulation of the hardened netlist, formal proofs and the GDS build all run in CI. It has not been fabricated yet; the bring-up checklist is in [docs/info.md](docs/info.md).
 
-To learn more and get started, visit https://tinytapeout.com.
+## Key features
 
-## Enable GitHub actions to build the results page
+- Output-stationary 2x2 array of INT8 multiply-accumulate units with 20-bit accumulators; a run takes 7 clock cycles
+- SPI mode 0 register interface (A/B matrices, control, status, results, cycle counter)
+- Sticky overflow flag
+- Built-in self-test: LFSR operand generator, MISR, golden signature 0xB003
+- 8-bit debug bus for silicon bring-up
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+## About Tiny Tapeout
 
-## Resources
+Tiny Tapeout is an educational project that makes it cheaper and easier to get digital and analog designs manufactured on a real chip. Learn more at https://tinytapeout.com.
 
 - [FAQ](https://tinytapeout.com/faq/)
 - [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
 - [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+- [Join the community](https://tinytapeout.com/discord)

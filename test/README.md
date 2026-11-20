@@ -1,12 +1,16 @@
-# Sample testbench for a Tiny Tapeout project
+# TinyMAC testbench
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+cocotb testbench for TinyMAC, with a NumPy reference model (`model.py`). The suite has 19 tests: SPI framing and registers, directed and random matrix multiplications, accumulate, overflow, debug bus, BIST (including fault injection), heartbeat and a functional coverage check.
 
-## Setting up
+- `test.py`: the tests and the SPI helper
+- `tb.v`: testbench wrapper around `tt_um_prathik28_tinymac`
+- `model.py`: NumPy reference model
+- `fcov.py`: functional coverage bins
+- `coverage.sh`: Verilator code coverage
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+## Requirements
+
+Icarus Verilog plus the Python packages in `requirements.txt` (`pip install -r requirements.txt`). `coverage.sh` also needs Verilator.
 
 ## How to run
 
@@ -16,9 +20,9 @@ To run the RTL simulation:
 make -B
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+The number of random matrix cases can be changed with `RANDOM_N` (default 1000 in RTL, 100 in gate-level runs).
 
-Then run:
+To run gate-level simulation, first harden the project (the GDS workflow does this in CI) and copy the generated `{top_module}.v` gate-level netlist to `gate_level_netlist.v`. Then run:
 
 ```sh
 make -B GATES=yes
@@ -65,7 +69,7 @@ The last test, `test_zz_functional_coverage`, prints the table (also written to
 `./coverage.sh` re-runs the whole suite under Verilator and prints line, branch,
 expression and toggle coverage (annotated sources land in `cov_annot/`).
 
-Measured with 17 tests: line 98.3 %, branch 100 %, expression 99.3 %, toggle 97.7 %.
+Measured when the suite had 17 tests (before `test_bist_pin_ignored_while_busy` and the functional coverage test were added): line 98.3 %, branch 100 %, expression 99.3 %, toggle 97.7 %.
 Everything not covered is deliberate or unreachable:
 
 - `uio_in`, `ui_in[7]`, `uo_out[7]`, `ena`: unused or tied off.
