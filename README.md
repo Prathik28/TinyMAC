@@ -15,7 +15,7 @@ Design complete and verified: RTL simulation, gate-level simulation of the harde
 
 ## Key features
 
-- Output-stationary 2x2 array of INT8 multiply-accumulate units with 20-bit accumulators; a run takes 7 clock cycles
+- Output-stationary 2x2 array of INT8 multiply-accumulate units with 20-bit accumulators; a run takes 8 clock cycles
 - SPI mode 0 register interface (A/B matrices, control, status, results, cycle counter)
 - Sticky overflow flag
 - Built-in self-test: LFSR operand generator, MISR, golden signature 0xB003

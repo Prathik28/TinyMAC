@@ -4,8 +4,9 @@
  * Timing (t = step counter in RUN, starting at 0 on the START edge):
  *   feeder row i registers A[i][t-i]; feeder column j registers B[t-j][j]
  *   (zero outside 0..3). PE(i,j) sees operand pair k in cycle k+i+j+1 and
- *   accumulates it at the following edge, so the last pair (k=3, i=j=1)
- *   lands at the edge that ends t = 6. RUN therefore lasts 7 cycles.
+ *   registers the product at the following edge and accumulates it one edge
+ *   later, so the last pair (k=3, i=j=1) lands at the edge that ends t = 7.
+ *   RUN therefore lasts 8 cycles.
  *
  * Feeders and PE pipelines carry zeros whenever not RUN, so stale data
  * can never leak into a new run.
@@ -33,7 +34,7 @@ module tinymac_core (
 );
 
   localparam [1:0] S_IDLE = 2'd0, S_RUN = 2'd1, S_DONE = 2'd2;
-  localparam [2:0] T_LAST = 3'd6;
+  localparam [2:0] T_LAST = 3'd7;
 
   assign busy     = (state == S_RUN);
   assign run_done = (state == S_DONE);
@@ -156,13 +157,13 @@ module tinymac_core (
       assert (state != 2'd3);                    // only IDLE / RUN / DONE are reachable
       assert (t <= T_LAST);
       if (state != S_RUN) assert (t == 3'd0);
-      // DONE follows an accepted START within 8 cycles (7 RUN cycles + 1)
+      // DONE follows an accepted START within 9 cycles (8 RUN cycles + 1)
       if (f_wait) begin
         assert (state != S_IDLE);
         assert (!quiet_run);
-        assert (f_cnt <= 4'd7);
+        assert (f_cnt <= 4'd8);
         if (state == S_RUN)  assert (f_cnt == {1'b0, t});
-        if (state == S_DONE) assert (done && f_cnt == 4'd7);
+        if (state == S_DONE) assert (done && f_cnt == 4'd8);
       end
     end
   end

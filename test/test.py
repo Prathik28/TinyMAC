@@ -226,7 +226,7 @@ async def test_matmul_directed(dut):
         exp, ovf = matmul(a, b)
         assert np.array_equal(c, exp), f"{name}: got {c.tolist()} expected {exp.tolist()}"
         assert status == 0x02, f"{name}: STATUS {status:#04x}"  # DONE only
-        assert cyc == 7 and busy_cycles == 7, f"{name}: cycles {cyc}/{busy_cycles}"
+        assert cyc == 8 and busy_cycles == 8, f"{name}: cycles {cyc}/{busy_cycles}"
         dut._log.info(f"{name}: C = {c.tolist()} ok")
 
 
@@ -373,7 +373,7 @@ async def test_bist(dut):
     # a normal run still works afterwards and sets DONE
     a, b = np.arange(-4, 4).reshape(2, 4), np.arange(8).reshape(4, 2)
     c, status, cyc, _ = await run_matmul(dut, spi, a, b)
-    assert np.array_equal(c, matmul(a, b)[0]) and status == 0x1A and cyc == 7
+    assert np.array_equal(c, matmul(a, b)[0]) and status == 0x1A and cyc == 8
 
 
 @cocotb.test()

@@ -2,7 +2,7 @@
 
 TinyMAC is a 2x2 output-stationary systolic array that multiplies a 2x4 INT8 matrix A by a 4x2 INT8 matrix B into a 2x2 matrix C with 20-bit signed accumulators (C = A x B, or C += A x B in accumulate mode). Matrices are loaded and results read over a register-addressed SPI mode 0 slave. A sticky overflow flag, an on-chip LFSR/MISR built-in self-test (BIST) with a golden signature, a cycle counter and an 8-bit debug bus support silicon validation.
 
-A compute run takes 7 clock cycles. Each processing element (PE) multiplies the A and B bytes passing through it and adds the product to its own accumulator. A values move left to right and B values top to bottom, delayed so that matching operands meet in the right PE.
+A compute run takes 8 clock cycles. Each processing element (PE) multiplies the A and B bytes passing through it and adds the product to its own accumulator one cycle later. A values move left to right and B values top to bottom, delayed so that matching operands meet in the right PE.
 
 ### SPI interface
 
@@ -21,14 +21,14 @@ SCK limits for a clock `clk` (20 MHz specified): writes work up to `clk/4`; read
 | 0x10-0x17 | A | R/W | A[0][0..3], A[1][0..3], INT8, row-major |
 | 0x18-0x1F | B | R/W | B[0][0..1], B[1][0..1], B[2][0..1], B[3][0..1], INT8, row-major |
 | 0x20-0x2B | C | R | C00, C01, C10, C11, each 3 bytes little-endian, sign-extended from 20 bits |
-| 0x30-0x31 | CYCLE_CNT | R | clock cycles of the last run (7 for a matrix run, about 1409 for BIST) |
+| 0x30-0x31 | CYCLE_CNT | R | clock cycles of the last run (8 for a matrix run, about 1473 for BIST) |
 | 0x32-0x33 | BIST_SIG | R | BIST signature; golden value is 0xB003 |
 
 Writes to A, B and CTRL are ignored while BUSY. Unmapped addresses read 0.
 
 ### Built-in self-test
 
-BIST_START (CTRL bit 2) or a rising edge on BIST_GO runs 64 iterations: a 16-bit LFSR (x^16+x^14+x^13+x^11+1, seed 0xACE1) generates operands, the array computes, and a 16-bit MISR folds all four results. At the end BIST_DONE is set and BIST_PASS is set only if the MISR equals the golden signature 0xB003. BIST leaves DONE and OVF alone and takes about 1409 cycles.
+BIST_START (CTRL bit 2) or a rising edge on BIST_GO runs 64 iterations: a 16-bit LFSR (x^16+x^14+x^13+x^11+1, seed 0xACE1) generates operands, the array computes, and a 16-bit MISR folds all four results. At the end BIST_DONE is set and BIST_PASS is set only if the MISR equals the golden signature 0xB003. BIST leaves DONE and OVF alone and takes about 1473 cycles.
 
 ### Debug bus
 
